@@ -1,0 +1,37 @@
+body {
+  font-size: 20px;
+  margin: 0;
+  background: #1f1f1f;
+  font-family: monospace;
+}
+
+#terminal {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: column wrap;
+  background: #000000;
+  padding: 20px;
+  height: 100dvh;
+  overflow: hidden;
+}
+#output {
+  display: flex;
+  flex-flow: column nowrap;
+  box-sizing: border-box;
+  flex: 1;
+  overflow-y: auto;
+  color: #00ff88;
+  white-space: pre-wrap;
+}
+#input {
+  font-size: 20px;
+  border: none;
+  background: #00ff88;
+  color: Black;
+  outline: none;
+  width: 100%;
+  resize: none;
+  overflow-y: auto;
+  max-height: 120px;
+  font-family: monospace;
+}
