@@ -27,8 +27,18 @@ input.addEventListener("keydown", (e) => {
     if (value === "") return;
     print("> " + value);
 
-    if (commands[value]) {
-      print(commands[value](), '#ffffff');
+    if (value === "clear") {
+      output.innerHTML = "";
+    } else if (commands[value]) {
+      const result = commands[value]();
+      if (result instanceof Promise) {
+        result.then(r => print(r, '#ffffff'));
+      } else {
+        print(result, '#ffffff');
+      }
+    } else if (value.startsWith("send ")) {
+      const msg = value.slice(5);
+      commands.send(msg).then(r => print(r, '#ffffff'));
     } else {
       print("command not found", '#ff2b00');
     }
